@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ivanildo Nascimento | Engenharia &amp; IA</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#e3e2e6",
+                        "tertiary": "#ffb693",
+                        "surface-tint": "#b3c5fd",
+                        "on-tertiary-fixed-variant": "#6d381d",
+                        "on-tertiary-container": "#bc7958",
+                        "on-surface": "#e3e2e6",
+                        "primary-fixed-dim": "#b3c5fd",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#ffdbcc",
+                        "tertiary-fixed-dim": "#ffb693",
+                        "surface-container-low": "#1b1b1f",
+                        "on-primary": "#1b2e5d",
+                        "on-primary-fixed": "#011847",
+                        "outline": "#8f909a",
+                        "on-tertiary-fixed": "#351000",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-container-lowest": "#0d0e11",
+                        "on-secondary": "#162f5b",
+                        "inverse-on-surface": "#303034",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#343438",
+                        "background": "#121317",
+                        "on-background": "#e3e2e6",
+                        "surface-container-high": "#292a2d",
+                        "secondary-container": "#324876",
+                        "surface": "#121317",
+                        "on-surface-variant": "#c5c6d0",
+                        "surface-container": "#1f1f23",
+                        "surface-dim": "#121317",
+                        "primary-container": "#081f4d",
+                        "on-primary-fixed-variant": "#334574",
+                        "inverse-primary": "#4b5d8e",
+                        "secondary-fixed-dim": "#b0c6fc",
+                        "secondary": "#b0c6fc",
+                        "on-secondary-fixed": "#001a42",
+                        "primary": "#b3c5fd",
+                        "on-secondary-fixed-variant": "#2f4673",
+                        "tertiary-container": "#3e1500",
+                        "outline-variant": "#44464f",
+                        "on-secondary-container": "#a2b8ed",
+                        "on-primary-container": "#7588bc",
+                        "surface-container-highest": "#343438",
+                        "primary-fixed": "#dae2ff",
+                        "surface-bright": "#39393d",
+                        "on-tertiary": "#522309",
+                        "accent": "#FFC107"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "stack-gap": "16px",
+                        "margin-mobile": "20px",
+                        "section-gap": "120px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "display-lg": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .float-animation { animation: float 6s ease-in-out infinite; }
+        
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(229, 231, 235, 0.1);
+        }
+        
+        .glass-amber {
+            background: rgba(255, 193, 7, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 193, 7, 0.2);
+        }
+
+        .amber-glow:hover {
+            box-shadow: 0 0 20px rgba(255, 193, 7, 0.3);
+            border-color: rgba(255, 193, 7, 0.6);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0d0e11; }
+        ::-webkit-scrollbar-thumb { background: #1f1f23; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FFC107; }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-accent selection:text-primary-container">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/60 dark:bg-surface/80 backdrop-blur-md border-b border-white/5 shadow-sm">
+<nav class="flex justify-between items-center h-20 px-gutter max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<img alt="Ivanildo Nascimento Logo" class="w-10 h-10 object-contain" src="data:image/png;base64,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"/>
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface dark:text-on-surface">Ivanildo Nascimento</span>
+</div>
+<div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+<a class="text-on-surface-variant hover:text-accent transition-colors" href="#sobre">Sobre</a>
+<a class="text-on-surface-variant hover:text-accent transition-colors" href="#projetos">Projetos</a>
+<a class="text-accent font-bold border-b-2 border-accent pb-1" href="#ia">Laboratório IA</a>
+<a class="text-on-surface-variant hover:text-accent transition-colors" href="#tecnologias">Tecnologias</a>
+<a class="text-on-surface-variant hover:text-accent transition-colors" href="#experiencia">Experiência</a>
+<a class="text-on-surface-variant hover:text-accent transition-colors" href="#contato">Contato</a>
+</div>
+<button class="bg-accent text-on-primary-fixed font-label-md px-6 py-2.5 rounded-lg hover:scale-105 transition-transform duration-300 font-bold">
+                Vamos conversar
+            </button>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center overflow-hidden pt-20">
+<!-- STITCH_SHADER_START:ANIMATION_1 class="absolute inset-0 w-full h-full opacity-40" -->
+<div class="absolute inset-0 w-full h-full opacity-40" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_1" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_1');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+
+varying vec2 v_texCoord;
+
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+
+float hash(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 p = (uv - 0.5) * 2.0;
+    p.x *= u_resolution.x / u_resolution.y;
+
+    // Animated grid
+    vec2 grid_uv = uv * 30.0;
+    grid_uv.y += u_time * 0.2;
+    vec2 id = floor(grid_uv);
+    vec2 g_uv = fract(grid_uv) - 0.5;
+    
+    float line = smoothstep(0.48, 0.5, abs(g_uv.x)) + smoothstep(0.48, 0.5, abs(g_uv.y));
+    vec3 color = vec3(0.03, 0.12, 0.3) * line * 0.5;
+
+    // Distant particles / pulses
+    float n = hash(id);
+    if (n > 0.98) {
+        float pulse = sin(u_time * 2.0 + n * 10.0) * 0.5 + 0.5;
+        color += vec3(1.0, 0.75, 0.0) * pulse * (1.0 - length(g_uv) * 2.0) * 0.3;
+    }
+
+    // Glow effects
+    float d = length(p);
+    vec3 glow = vec3(0.03, 0.12, 0.3) / (d * d + 0.5);
+    color += glow * 0.5;
+
+    // Mouse interaction glow
+    vec2 mouse = u_mouse / u_resolution;
+    vec2 m_p = (mouse - 0.5) * 2.0;
+    m_p.x *= u_resolution.x / u_resolution.y;
+    float m_d = length(p - m_p);
+    color += vec3(1.0, 0.75, 0.0) * (0.01 / (m_d + 0.1));
+
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_1 -->
+<div class="relative z-10 max-w-container-max mx-auto px-gutter w-full grid grid-cols-1 lg:grid-cols-2 items-center gap-12">
+<div class="space-y-8">
+<div class="inline-block px-4 py-1.5 rounded-full glass-amber border border-accent/20 text-accent font-label-md">
+                        Engenharia &amp; Inteligência Artificial
+                    </div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg leading-tight">
+                        Transformando Engenharia em <span class="text-accent">Tecnologia Inteligente</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        Desenvolvedor Python • Engenheiro Eletricista • Especialista em IA • Criador de Soluções Inteligentes aplicadas a infraestrutura e dados.
+                    </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-accent text-on-primary-fixed px-8 py-4 rounded-xl font-bold flex items-center gap-2 hover:shadow-[0_0_20px_rgba(255,193,7,0.4)] transition-all">
+                            Ver Projetos
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="glass px-8 py-4 rounded-xl font-bold text-white border border-white/10 hover:bg-white/10 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined">download</span>
+                            Baixar Currículo
+                        </button>
+<button class="border-2 border-accent/30 text-accent px-8 py-4 rounded-xl font-bold hover:bg-accent/5 transition-all">
+                            Fale comigo
+                        </button>
+</div>
+</div>
+<div class="hidden lg:block relative h-[600px]">
+<!-- STITCH_THREEJS_START:ANIMATION_5 class="w-full h-full float-animation" -->
+<div class="w-full h-full float-animation" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_5" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_5');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+renderer.setSize(width, height);
+renderer.setPixelRatio(window.devicePixelRatio);
+container.appendChild(renderer.domElement);
+
+// Lights
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+scene.add(ambientLight);
+
+const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+directionalLight.position.set(5, 5, 5);
+scene.add(directionalLight);
+
+const pointLight = new THREE.PointLight(0xffc107, 2, 10);
+pointLight.position.set(-2, 1, 2);
+scene.add(pointLight);
+
+// Robot Mascot Group
+const robotGroup = new THREE.Group();
+
+// Head
+const headGeo = new THREE.BoxGeometry(1.2, 1, 1);
+const bodyMat = new THREE.MeshPhongMaterial({ color: 0x102a56, shininess: 100 });
+const head = new THREE.Mesh(headGeo, bodyMat);
+head.position.y = 1.2;
+robotGroup.add(head);
+
+// Eyes (Emissive)
+const eyeGeo = new THREE.SphereGeometry(0.1, 16, 16);
+const eyeMat = new THREE.MeshBasicMaterial({ color: 0xffc107 });
+const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
+eyeL.position.set(-0.3, 1.3, 0.5);
+const eyeR = new THREE.Mesh(eyeGeo, eyeMat);
+eyeR.position.set(0.3, 1.3, 0.5);
+robotGroup.add(eyeL, eyeR);
+
+// Body
+const bodyGeo = new THREE.CylinderGeometry(0.8, 0.6, 1.5, 32);
+const body = new THREE.Mesh(bodyGeo, bodyMat);
+body.position.y = 0;
+robotGroup.add(body);
+
+// Arms
+const armGeo = new THREE.BoxGeometry(0.3, 1, 0.3);
+const armL = new THREE.Mesh(armGeo, bodyMat);
+armL.position.set(-1.1, 0.2, 0);
+armL.rotation.z = 0.2;
+const armR = new THREE.Mesh(armGeo, bodyMat);
+armR.position.set(1.1, 0.2, 0);
+armR.rotation.z = -0.2;
+robotGroup.add(armL, armR);
+
+scene.add(robotGroup);
+
+camera.position.z = 5;
+
+// Animation
+let time = 0;
+function animate() {
+    requestAnimationFrame(animate);
+    time += 0.01;
+    
+    // Subtle breathing/floating
+    robotGroup.position.y = Math.sin(time) * 0.15;
+    robotGroup.rotation.y = Math.sin(time * 0.5) * 0.1;
+    
+    // Subtle blink logic
+    if (Math.sin(time * 5) > 0.98) {
+        eyeL.scale.y = 0.1;
+        eyeR.scale.y = 0.1;
+    } else {
+        eyeL.scale.y = 1;
+        eyeR.scale.y = 1;
+    }
+    
+    renderer.render(scene, camera);
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+});
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_5 -->
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-30">
+<span class="material-symbols-outlined text-4xl">keyboard_double_arrow_down</span>
+</div>
+</section>
+<!-- Sobre Mim -->
+<section class="py-section-gap max-w-container-max mx-auto px-gutter" id="sobre">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+<div class="lg:col-span-5 relative">
+<div class="aspect-square rounded-3xl overflow-hidden glass p-4 relative group">
+<div class="w-full h-full rounded-2xl bg-cover bg-center grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A professional portrait of Ivanildo Nascimento, an engineer and AI expert, in a high-tech studio setting. He is dressed in business casual attire, looking confident and approachable. The background features subtle light leaks in amber and navy blue, with soft bokeh of technical hardware. The lighting is crisp and modern, emphasizing a premium corporate aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCPiEbS9-Q5M-5akPSBwBEAi4mbpOAHTq737P6OSFQn06ixTbDjPcHxVk6c-Q7_BJCx-2VEQCV4EQ3TnoH0SfjDh8N_tW67wKMrNMMAXnEGqSN9hqfrHSjE-tonMrn1wcWeJmKt1J9YpIacuDws5tSq12VLOYcFukO-HKI996PDrU3ZGPqNiZim17711U9hHsDOpc5B_hs_b8GuvjPnGZCqPcYFqRsYNsbGgxvWbg8GB-6b_MhBkkALwxYYdBXbM6ChgaE7CPCcXQ')"></div>
+<div class="absolute -bottom-8 -right-8 glass p-6 rounded-2xl shadow-xl">
+<p class="font-display-lg text-accent text-4xl mb-1">10+</p>
+<p class="font-caption text-on-surface-variant uppercase tracking-widest">Anos de Experiência</p>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7 space-y-10 reveal">
+<div class="space-y-4">
+<h2 class="font-headline-xl text-headline-xl text-white">Minha Missão</h2>
+<div class="h-1 w-20 bg-accent rounded-full"></div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        Como Engenheiro Eletricista e Desenvolvedor focado em IA, busco unir a precisão da engenharia tradicional com a agilidade e inovação da inteligência artificial. Minha visão é criar sistemas autônomos que não apenas otimizam processos, mas redefinem como interagimos com a tecnologia no setor de energia e infraestrutura.
+                    </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="glass p-6 rounded-2xl border-l-4 border-accent">
+<h3 class="font-headline-lg text-accent mb-2">Visão</h3>
+<p class="font-body-md text-on-surface-variant">Liderar a convergência entre hardware e inteligência aplicada para um futuro sustentável.</p>
+</div>
+<div class="glass p-6 rounded-2xl border-l-4 border-accent">
+<h3 class="font-headline-lg text-accent mb-2">Valores</h3>
+<p class="font-body-md text-on-surface-variant">Integridade técnica, inovação disruptiva e excelência em cada linha de código ou projeto elétrico.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Habilidades -->
+<section class="py-section-gap bg-surface-container-lowest" id="tecnologias">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-16 space-y-4 reveal">
+<h2 class="font-headline-xl text-headline-xl">Stack Tecnológico</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Domínio das ferramentas mais avançadas para desenvolvimento de software e análise de engenharia.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-stack-gap">
+<!-- Tech Card 1 -->
+<div class="glass p-6 rounded-2xl hover:scale-[1.02] transition-all amber-glow group">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+<span class="material-symbols-outlined text-accent text-2xl">code</span>
+</div>
+<div>
+<h3 class="font-bold text-white">Python</h3>
+<p class="text-caption text-on-surface-variant">Especialista / Senior</p>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-caption font-label-md">
+<span>Proficiência</span>
+<span>95%</span>
+</div>
+<div class="h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-accent w-[95%]"></div>
+</div>
+</div>
+</div>
+<!-- Tech Card 2 -->
+<div class="glass p-6 rounded-2xl hover:scale-[1.02] transition-all amber-glow group">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+<span class="material-symbols-outlined text-accent text-2xl">psychology</span>
+</div>
+<div>
+<h3 class="font-bold text-white">Machine Learning</h3>
+<p class="text-caption text-on-surface-variant">Modelagem &amp; Treinamento</p>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-caption font-label-md">
+<span>Proficiência</span>
+<span>88%</span>
+</div>
+<div class="h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-accent w-[88%]"></div>
+</div>
+</div>
+</div>
+<!-- Tech Card 3 -->
+<div class="glass p-6 rounded-2xl hover:scale-[1.02] transition-all amber-glow group">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+<span class="material-symbols-outlined text-accent text-2xl">layers</span>
+</div>
+<div>
+<h3 class="font-bold text-white">React / Next.js</h3>
+<p class="text-caption text-on-surface-variant">Desenvolvimento Frontend</p>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-caption font-label-md">
+<span>Proficiência</span>
+<span>82%</span>
+</div>
+<div class="h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-accent w-[82%]"></div>
+</div>
+</div>
+</div>
+<!-- Tech Card 4 -->
+<div class="glass p-6 rounded-2xl hover:scale-[1.02] transition-all amber-glow group">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+<span class="material-symbols-outlined text-accent text-2xl">bar_chart</span>
+</div>
+<div>
+<h3 class="font-bold text-white">Power BI</h3>
+<p class="text-caption text-on-surface-variant">Business Intelligence</p>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-caption font-label-md">
+<span>Proficiência</span>
+<span>90%</span>
+</div>
+<div class="h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-accent w-[90%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Laboratório IA -->
+<section class="py-section-gap overflow-hidden" id="ia">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 reveal">
+<div class="space-y-4">
+<h2 class="font-headline-xl text-headline-xl flex items-center gap-4">
+<span class="material-symbols-outlined text-accent text-5xl">auto_awesome</span>
+                            Laboratório IA
+                        </h2>
+<p class="text-on-surface-variant max-w-xl">Inovações proprietárias em processamento de linguagem natural e agentes autônomos.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Project AI 1 -->
+<div class="group relative bg-surface-container rounded-3xl overflow-hidden border border-white/5 amber-glow transition-all duration-500">
+<div class="h-64 bg-[#050A18] relative">
+<div class="w-full h-full bg-cover bg-center opacity-60 group-hover:scale-110 transition-transform duration-700" data-alt="A futuristic AI dashboard visualization representing 'SENAI-GPT'. It features a complex neural network mesh in glowing blue and amber lines over a dark navy background. Professional UI elements like code snippets, data nodes, and waveform graphs are integrated into the design. The overall mood is sophisticated and high-tech." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAF95FwfTME-Bj_JmAbPsi_BW4pqheUcfJZGlbyPPQFelaxiLdZx1fjxLo_VG20Sdp9EfVVqiG8fzIdFlQ5iVyfugejm0Tzf_YpFvTR2rDYP03UXJToe_9B3M-SCjDjBxaX9iJAGZ5qMWQQMEalb-kMl5_fKhgBnxxUNUkylO9TPDIwTxxgJB9XoX9BzwZ9m-6pCHXoFCfUVj2GCWP75T1p6lPNEF3IaAti3IQpzONPsRZvskY-4KURTEI00dSIV3ADVWB6FXhbvA')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+</div>
+<div class="p-8 space-y-4 relative -mt-10">
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-caption font-bold uppercase tracking-wider">NLP</span>
+</div>
+<h3 class="font-headline-lg text-white">SENAI-GPT</h3>
+<p class="text-on-surface-variant">Assistente inteligente especializado em normas técnicas e processos industriais para o ecossistema SENAI.</p>
+<button class="w-full py-4 rounded-xl border border-accent/20 text-accent font-bold hover:bg-accent hover:text-primary-container transition-all flex items-center justify-center gap-2">
+                                Experimentar
+                                <span class="material-symbols-outlined">launch</span>
+</button>
+</div>
+</div>
+<!-- Project AI 2 -->
+<div class="group relative bg-surface-container rounded-3xl overflow-hidden border border-white/5 amber-glow transition-all duration-500">
+<div class="h-64 bg-[#050A18] relative">
+<div class="w-full h-full bg-cover bg-center opacity-60 group-hover:scale-110 transition-transform duration-700" data-alt="A creative AI project visualization for 'EUBEBO'. The image shows a digital assistant interface with floating holographic icons representing hydration, smart devices, and health tracking. The color palette is a mix of obsidian blue and bright amber accents, creating a modern glassmorphic look." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBFfTXPECc0NawmaikZoyLcXvNOaLBZoahiQpeZh7iRia1IWy_Gsbf6d8S-eTHxsXJpP35VniST_s7g1ykshjusY_yRpwNPLq9nhgQG9WT7fm6TvJwZH7ud2bEHiwVcty6vzoMvZQ7DCMsUhNO3Ax0pex_xFlQRt2dskJeA_XTu_IInTcRcdzX4ZC5zP0wtkd3h6FSG5wFHpvMnCUzSzAj473S-fY6NjYbMLJnveiglt7AXF6FZiu1rAy868wXJ4GdTtQGkWTjWMQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+</div>
+<div class="p-8 space-y-4 relative -mt-10">
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-caption font-bold uppercase tracking-wider">Agents</span>
+</div>
+<h3 class="font-headline-lg text-white">EUBEBO</h3>
+<p class="text-on-surface-variant">Sistema de monitoramento e alertas inteligentes utilizando visão computacional e agentes de automação.</p>
+<button class="w-full py-4 rounded-xl border border-accent/20 text-accent font-bold hover:bg-accent hover:text-primary-container transition-all flex items-center justify-center gap-2">
+                                Experimentar
+                                <span class="material-symbols-outlined">launch</span>
+</button>
+</div>
+</div>
+<!-- Project AI 3 -->
+<div class="group relative bg-surface-container rounded-3xl overflow-hidden border border-white/5 amber-glow transition-all duration-500">
+<div class="h-64 bg-[#050A18] relative">
+<div class="w-full h-full bg-cover bg-center opacity-60 group-hover:scale-110 transition-transform duration-700" data-alt="Visual representation of a sophisticated 'AI Assistant' network. Multiple interconnected digital brain icons and data stream lines flow through a 3D space. The visual style is highly technical, using glowing light leaks and a premium corporate dark mode aesthetic with amber highlights." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC7EeNkY2_My8iWhM15vctUgPv5r8BRkAK2DdRKHu6QzhaooeKU_CObzqBU5FKB5wZtqaQSM6-v2CKbyGQ-2Ix4SlxLK7pZW2Am_2xVUmjkknypJIV__15az_ngydQnqM_jXsjJK_DVRJPuw0xHg_K2twNLpBIRG5_zhd__60djnnYcsE5ZUk9A24VvWNPd77UMBik_zlNzTDS1x1etpJwmvO-K3QYR7QyXmnM0QqsV4M1EkU2n7GLl3Pqr3R-poE3FHrp9IkLegg')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+</div>
+<div class="p-8 space-y-4 relative -mt-10">
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-caption font-bold uppercase tracking-wider">Automation</span>
+</div>
+<h3 class="font-headline-lg text-white">Assistentes IA</h3>
+<p class="text-on-surface-variant">Conjunto de micro-serviços de IA para automação de análise de dados e suporte técnico em tempo real.</p>
+<button class="w-full py-4 rounded-xl border border-accent/20 text-accent font-bold hover:bg-accent hover:text-primary-container transition-all flex items-center justify-center gap-2">
+                                Experimentar
+                                <span class="material-symbols-outlined">launch</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Engenharia Elétrica -->
+<section class="py-section-gap bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-section-gap items-center">
+<div class="order-2 lg:order-1">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-4">
+<div class="aspect-square glass rounded-2xl p-2">
+<div class="w-full h-full rounded-xl bg-cover bg-center" data-alt="A close-up high-resolution image of a modern smart electrical meter and complex wiring in a high-tech facility. The focus is on the precision of the installation, with glowing LED indicators in amber. The scene is illuminated with a cool blue ambient light, typical of professional engineering environments." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCruxJhr-sPkJZDLwxbvdN7FNnaHPfl-IqfzpPu_XzmDptZyWAIQp_ou-dRReM6mTVm5WfSpk6uguy0IDp6SYPPRTkoC_WtvD5cXqFBhXM5GfeQnfI7siq1yxKEpQdv4K4mc9pw28n-_iOsFXpo590THZNIaC3lbDymzj3dHxFx9rIG7kQmb-A8W6oZbpkrZgOkNV1btJFTyF-NFuB9HMsUDEhTYjjjxi0YHGsGlMjg8tWiZ5pw70bfSHbektaioOkL7WgWMtPh_A')"></div>
+</div>
+<div class="aspect-video glass rounded-2xl p-2">
+<div class="w-full h-full rounded-xl bg-cover bg-center" data-alt="A wide architectural shot of a solar farm during sunset, representing the Mercado Livre de Energia. The silhouette of solar panels is stark against a deep orange and purple sky. The lighting creates a high-contrast, premium look suitable for an executive engineering portfolio." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDlddrnFtGFZPGu_J-fM1emABY_YKjGyiJjDKukgRA5oxnL_PxUQlMnYHHz-AyIRIuRGt_tH72USG27m4Jyw6iUaGbp-OSNgJiwhVbOSEkkY5gdVoE1DuNzczHNiLUslOyS_eQDI7WjFB2YCA3s6CdSExVX60YOXUu4jt3xooYgrVRrloFCF7sDMn5tY4cubOAIcZg9mtVOuH-FDnr-tvQLeyppth3jF-Q7kQm8EBW5yhX_qA7NBjIJhw610_gX15oP4aPYzEg9YQ')"></div>
+</div>
+</div>
+<div class="space-y-4 pt-8">
+<div class="aspect-video glass rounded-2xl p-2">
+<div class="w-full h-full rounded-xl bg-cover bg-center" data-alt="An engineer's workstation featuring high-end monitors showing complex electrical schematics and power load graphs. The keyboard is backlit with amber, and the atmosphere is one of deep technical focus and advanced engineering capability." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC-M0WkmZ_Vh7rLNahLPsCYE5YWqMN1Z62hk5Qh7jT0h5-43z4Ipz1vR2crsYwvKJodm_6z-my0jJzrttPjUaY1QuSqSZK62d-q9FPgmgrSvE7rgw93J18avpneMZ5eKBufcxqOjlldjoAm8-58OtZshx39n-o1BkZ6xHKVuKqd8QFuvoQ9p-AUN1uH7KiH66koqgGJ5u0-BfkK0P5t82LmrpGHXS78-WOEf4YCfKEiNDokmKp8M3qUgArzcM6zB5WsQEK4TIbpUg')"></div>
+</div>
+<div class="aspect-square glass rounded-2xl p-2">
+<div class="w-full h-full rounded-xl bg-cover bg-center" data-alt="A macro shot of circuit boards with high-tech components. The focus is extremely shallow, highlighting a single golden chip. The lighting is dramatic, with dark shadows and bright amber highlights, conveying technological sophistication." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAkXRYlqUGTjC4-BDCIRpl7GyQOPJ-ZLsBCDNAPncrF8ZcOfeeGf51VIfFL_UkT2xtOLpE5IgIxK-Pa7KG9aW4rNs-lehbgGfGS-ysGazlgeZmVrST81cJLd6MZyge0h4k4kyWeOwwep1WV69saYkLRUAcrE4QZcWpcKGNn8FNti8-DsEJQ18sN5lpP2SygbwhHVJExocafbX4yBxpsPQYaCMStgrGw0KNyliOUP1-MP0fAP3JtcQrYIrXMpmCV9GrWzKZiw46qRg')"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="order-1 lg:order-2 space-y-8 reveal">
+<h2 class="font-headline-xl text-headline-xl">Engenharia Elétrica &amp; <span class="text-accent">Energia</span></h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Consultoria técnica especializada em soluções para o Mercado Livre de Energia, eficiência energética e projetos de infraestrutura elétrica de alta complexidade.</p>
+<ul class="space-y-6">
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-accent mt-1">bolt</span>
+<div>
+<h4 class="font-bold text-white">Mercado Livre de Energia</h4>
+<p class="text-on-surface-variant text-body-md">Gestão e consultoria para migração e operação no ACL.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-accent mt-1">settings_suggest</span>
+<div>
+<h4 class="font-bold text-white">Projetos de Automação</h4>
+<p class="text-on-surface-variant text-body-md">Integração de hardware e software para controle industrial.</p>
+</div>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-accent mt-1">query_stats</span>
+<div>
+<h4 class="font-bold text-white">Análise de Dados de Consumo</h4>
+<p class="text-on-surface-variant text-body-md">Previsão de demanda utilizando algoritmos de ML.</p>
+</div>
+</li>
+</ul>
+<button class="bg-accent text-on-primary-fixed px-10 py-4 rounded-xl font-bold hover:scale-105 transition-transform">
+                        Solicitar Consultoria
+                    </button>
+</div>
+</div>
+</section>
+<!-- Timeline de Experiência -->
+<section class="py-section-gap max-w-container-max mx-auto px-gutter" id="experiencia">
+<div class="text-center mb-16 space-y-4">
+<h2 class="font-headline-xl text-headline-xl">Trajetória Profissional</h2>
+<div class="h-1 w-20 bg-accent mx-auto rounded-full"></div>
+</div>
+<div class="relative">
+<!-- Timeline Line -->
+<div class="absolute left-1/2 -translate-x-1/2 w-0.5 h-full bg-gradient-to-b from-accent to-primary-container hidden md:block"></div>
+<div class="space-y-12">
+<!-- Item 1 -->
+<div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-24 items-center">
+<div class="md:text-right reveal">
+<h3 class="font-headline-lg text-accent">Engenheiro de IA Senior</h3>
+<p class="font-bold text-white">Tech Solutions Corp</p>
+<p class="text-caption text-on-surface-variant uppercase tracking-widest mb-4">2022 - Presente</p>
+<p class="text-on-surface-variant">Liderança técnica em projetos de visão computacional e integração de LLMs para automação industrial.</p>
+</div>
+<div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-accent border-4 border-background z-10"></div>
+<div class="hidden md:block"></div>
+</div>
+<!-- Item 2 -->
+<div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-24 items-center">
+<div class="hidden md:block"></div>
+<div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-accent border-4 border-background z-10"></div>
+<div class="reveal">
+<h3 class="font-headline-lg text-accent">Consultor de Energia</h3>
+<p class="font-bold text-white">Global Energy Dynamics</p>
+<p class="text-caption text-on-surface-variant uppercase tracking-widest mb-4">2019 - 2022</p>
+<p class="text-on-surface-variant">Análise de viabilidade técnica e financeira para grandes consumidores no mercado livre de energia.</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-24 items-center">
+<div class="md:text-right reveal">
+<h3 class="font-headline-lg text-accent">Engenheiro Eletricista</h3>
+<p class="font-bold text-white">Industrial Automation Ltda</p>
+<p class="text-caption text-on-surface-variant uppercase tracking-widest mb-4">2016 - 2019</p>
+<p class="text-on-surface-variant">Desenvolvimento de quadros de comando, automação PLC e manutenção preditiva baseada em dados.</p>
+</div>
+<div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-accent border-4 border-background z-10"></div>
+<div class="hidden md:block"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contato -->
+<section class="py-section-gap relative" id="contato">
+<!-- STITCH_SHADER_START:ANIMATION_1 class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" -->
+<div class="absolute inset-0 w-full h-full opacity-10 pointer-events-none" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_1" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_1');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+
+varying vec2 v_texCoord;
+
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+
+float hash(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 p = (uv - 0.5) * 2.0;
+    p.x *= u_resolution.x / u_resolution.y;
+
+    // Animated grid
+    vec2 grid_uv = uv * 30.0;
+    grid_uv.y += u_time * 0.2;
+    vec2 id = floor(grid_uv);
+    vec2 g_uv = fract(grid_uv) - 0.5;
+    
+    float line = smoothstep(0.48, 0.5, abs(g_uv.x)) + smoothstep(0.48, 0.5, abs(g_uv.y));
+    vec3 color = vec3(0.03, 0.12, 0.3) * line * 0.5;
+
+    // Distant particles / pulses
+    float n = hash(id);
+    if (n > 0.98) {
+        float pulse = sin(u_time * 2.0 + n * 10.0) * 0.5 + 0.5;
+        color += vec3(1.0, 0.75, 0.0) * pulse * (1.0 - length(g_uv) * 2.0) * 0.3;
+    }
+
+    // Glow effects
+    float d = length(p);
+    vec3 glow = vec3(0.03, 0.12, 0.3) / (d * d + 0.5);
+    color += glow * 0.5;
+
+    // Mouse interaction glow
+    vec2 mouse = u_mouse / u_resolution;
+    vec2 m_p = (mouse - 0.5) * 2.0;
+    m_p.x *= u_resolution.x / u_resolution.y;
+    float m_d = length(p - m_p);
+    color += vec3(1.0, 0.75, 0.0) * (0.01 / (m_d + 0.1));
+
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_1 -->
+<div class="max-w-[1000px] mx-auto px-gutter relative z-10">
+<div class="glass p-8 md:p-16 rounded-[40px] border-white/5 shadow-2xl reveal">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+<div class="space-y-8">
+<h2 class="font-display-lg text-4xl md:text-5xl text-white">Vamos iniciar um projeto?</h2>
+<p class="text-on-surface-variant text-body-lg">Estou sempre aberto a novos desafios e parcerias em engenharia e inteligência artificial.</p>
+<div class="space-y-4">
+<a class="flex items-center gap-4 text-on-surface hover:text-accent transition-colors" href="#">
+<span class="w-12 h-12 rounded-full glass flex items-center justify-center">
+<span class="material-symbols-outlined">mail</span>
+</span>
+                                    contato@ivanildonascimento.com
+                                </a>
+<div class="flex gap-4 pt-4">
+<a class="w-14 h-14 rounded-full glass flex items-center justify-center hover:bg-accent/20 transition-all text-white" href="#">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+</a>
+<a class="w-14 h-14 rounded-full glass flex items-center justify-center hover:bg-accent/20 transition-all text-white" href="#">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant">Nome Completo</label>
+<input class="w-full bg-[#050A18] border-white/10 rounded-xl p-4 focus:ring-accent focus:border-accent text-white" placeholder="Seu nome" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant">E-mail Corporativo</label>
+<input class="w-full bg-[#050A18] border-white/10 rounded-xl p-4 focus:ring-accent focus:border-accent text-white" placeholder="email@empresa.com" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant">Mensagem</label>
+<textarea class="w-full bg-[#050A18] border-white/10 rounded-xl p-4 focus:ring-accent focus:border-accent text-white" placeholder="Como posso ajudar no seu projeto?" rows="4"></textarea>
+</div>
+<button class="w-full bg-accent text-on-primary-fixed py-4 rounded-xl font-bold amber-glow transition-all">
+                                Enviar Mensagem
+                            </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-section-gap bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="flex flex-col items-center gap-stack-gap px-margin-mobile">
+<div class="flex items-center gap-4 mb-8">
+<img alt="Ivanildo Nascimento Logo" class="w-12 h-12 object-contain" src="data:image/png;base64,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"/>
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface">Ivanildo Nascimento</span>
+</div>
+<div class="flex flex-wrap justify-center gap-x-12 gap-y-4 font-caption text-caption">
+<a class="text-on-surface-variant hover:text-accent transition-colors" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-accent transition-colors" href="#sobre">Sobre</a>
+<a class="text-on-surface-variant hover:text-accent transition-colors" href="#projetos">Projetos</a>
+<a class="text-accent" href="#ia">Laboratório IA</a>
+<a class="text-on-surface-variant hover:text-accent transition-colors" href="#tecnologias">Tecnologias</a>
+<a class="text-on-surface-variant hover:text-accent transition-colors" href="#experiencia">Experiência</a>
+<a class="text-on-surface-variant hover:text-accent transition-colors" href="#contato">Contato</a>
+</div>
+<div class="mt-12 text-center">
+<p class="text-on-surface-variant">© 2024 Ivanildo Nascimento. Todos os direitos reservados.</p>
+<p class="text-xs text-on-surface-variant/40 mt-2">Design &amp; Engineering at the Edge of Intelligence</p>
+</div>
+</div>
+</footer>
+<script>
+        // Scroll Reveal Animation Logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Smooth scroll for anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Dynamic Header Transparency
+        window.addEventListener</script></body></html>
